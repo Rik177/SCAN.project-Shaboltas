@@ -1,0 +1,104 @@
+.header {
+
+}
+
+.header__container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px inherit;
+}
+
+.nav__list {
+    display: flex;
+    gap: 49px;
+    list-style: none;
+    font-size: 14px;
+}
+
+.header__logoLink {
+    justify-self: start;
+}
+
+.header__nav {
+    justify-self: center;
+}
+
+.header__user {
+    justify-self: end;
+}
+
+.header__registerBtn {
+    background-color: transparent;
+    color: var(--color-register-btn);
+    padding: 4px 18px;
+    border-right: #029491 solid 2px;
+}
+
+.header__authButtons {
+    display: flex;
+    gap: 20px;
+}
+
+.header__loginBtn {
+    background-color: var(--color-header-bg);
+    color: #000000;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 5px;
+}
+
+.header__usage {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background-color: var(--color-usage-bg);
+    font-size: 10px;
+    padding: 14px 10px;
+    border-radius: 5px;
+    color: #989898;
+    text-align: center;
+    /* margin-left: -163px; */
+}
+
+.header__userData {
+    display: flex;
+    gap: 128px;
+}
+
+.highlightNumber {
+    font-weight: 700;
+    color: #000000;
+    font-size: 14px;
+    margin-left: 9px;
+}
+
+.highlightLimit {
+    font-weight: 700;
+    color: #8AC540;
+    font-size: 14px;
+    margin-left: 9px;
+}
+
+.header__profile {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.header__profileInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.header__userName {
+    color: var(--color-text-secondary);
+}
+
+.header__outBtn {
+    background-color: transparent;
+    color: #999999;
+    font-size: 10px;
+    cursor: pointer;
+}
