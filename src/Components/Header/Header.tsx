@@ -1,11 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from './Header.module.css';
 import { Link } from "react-router-dom";
 import { mockAuthData, mockUsageData, mockUserData } from "../../mockData";
+import MobileModal from "../MobileModal/MobileModal";
 
 
-const Header: React.FC = () => { 
+const Header: React.FC = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
+    const handleOpenModal = () => {
+        setIsModalOpen(true);
+    };
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+    };
 
     return (
         <header className={styles.header}> 
@@ -53,12 +62,15 @@ const Header: React.FC = () => {
                         </section>
                         : <section className={ styles.header__authButtons }>
                             <button className={ styles.header__registerBtn }>Зарегистрироваться</button>
-                            <button className={styles.header__loginBtn}>Войти</button>
+                            <Link to='/login' className={styles.header__loginBtn}>Войти</Link>
                         </section>
                     }
                 </section>
+                <button className={styles.header__burger} onClick={handleOpenModal}>
+                    <img src="/pictures/burger.svg" alt="" />
+                </button>
             </div>
-
+            <MobileModal isOpen={isModalOpen} onClose={handleCloseModal} />
         </header>
     )
 }

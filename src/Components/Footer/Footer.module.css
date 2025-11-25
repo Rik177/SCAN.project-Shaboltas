@@ -1,0 +1,20 @@
+.footer {
+    background-color: var(--color-bg-footer);
+}
+
+.footer__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer__info {
+    color: var(--color-text-contrast);
+    text-align: right;
+    line-height: 1.2;
+}
+
+.footer__copy {
+    display: block;
+    margin-top: 21px;
+}

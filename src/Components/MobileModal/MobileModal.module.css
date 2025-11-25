@@ -1,0 +1,151 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    /* max-width: 100vw; */
+    height: 70vh;
+    background-color: var(--color-bg-footer);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    animation: slideIn 0.3s ease-out;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.modal__logoLink {
+    display: flex;
+    align-items: center;
+}
+
+.modal__logo {
+
+
+    width: auto;
+}
+
+.modal__closeBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.modal__closeBtn:hover {
+    opacity: 0.7;
+}
+
+.modal__closeBtn:active {
+    opacity: 0.5;
+}
+
+.modal__nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal__navList {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal__navItem {
+    width: 100%;
+}
+
+.modal__navLink {
+    color: var(--color-text-contrast);
+    font-size: 16px;
+    display: block;
+    padding: 10px 0;
+    transition: opacity 0.2s;
+}
+
+.modal__navLink:hover {
+    opacity: 0.7;
+}
+
+.modal__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.modal__registerLink {
+    color: var(--color-text-contrast);
+    text-decoration: none;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px 0;
+    opacity: 0.4;
+}
+
+.modal__loginBtn {
+    background-color: var(--color-btn-modal);
+    color: var(--color-text-primary);
+    border: none;
+    border-radius: 5px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 375px) {
+    .modal {
+        width: 100vw;
+        max-width: 100vw;
+    }
+}
+
+
+
+

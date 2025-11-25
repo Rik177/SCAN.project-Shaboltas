@@ -5,6 +5,7 @@
 .header__container {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 1fr;
     align-items: center;
     padding: 20px inherit;
 }
@@ -22,6 +23,7 @@
 
 .header__nav {
     justify-self: center;
+    margin-right: 25px;
 }
 
 .header__user {
@@ -57,13 +59,14 @@
     padding: 14px 10px;
     border-radius: 5px;
     color: #989898;
-    text-align: center;
+    /* text-align: center; */
+    align-items: flex-end;
+    margin-right: 20px;
     /* margin-left: -163px; */
 }
 
 .header__userData {
     display: flex;
-    gap: 128px;
 }
 
 .highlightNumber {
@@ -101,4 +104,43 @@
     color: #999999;
     font-size: 10px;
     cursor: pointer;
+}
+
+.header__burger {
+    display: none;
+    background-color: transparent;
+}
+@media (max-width: 900px) {
+    /* .header__container {
+        grid-template-columns: repeat(2, 1fr);
+    } */
+
+    .header__burger {
+        display: block;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        justify-self: end;
+    }
+
+    .header__profile {
+        display: none;
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .header__authButtons {
+        gap: 10px;
+    }
+
+    .header__registerBtn,
+    .header__loginBtn {
+        display: none;
+    }
+
+    .header_usage {
+        align-items: flex-start;
+    }
 }

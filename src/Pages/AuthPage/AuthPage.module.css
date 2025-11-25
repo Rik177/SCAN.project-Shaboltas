@@ -1,0 +1,145 @@
+.wrapper__auth {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+}
+
+.main__container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: 35px;
+}
+
+.main__info {
+    /* position: relative; */
+    
+}
+
+.main__title {
+    font-family: Ferry, sans-serif;
+    font-size: clamp(20px, 2.77vw, 40px);
+}
+
+.main__image {
+    margin-top: 14px;
+    margin-bottom: 80px;
+    margin-left: 112px;
+}
+
+.main__authForm {
+    /* max-width: 429px; */
+    background-color: var(--color-auth-form-bg);
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 15%);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px 24px 39px 24px;
+    align-self: flex-start;
+    color: var(--color-text-form);
+    position: relative;
+    grid-row: span 2;
+}
+
+.main__authForm::before {
+    content: url(/pictures/decorative/auth-lock.svg);
+    position: absolute;
+    left: -30px;
+    top: -50px;
+
+}
+
+.authForm__tabs {
+    display: flex;
+    gap: 15px;
+    justify-content: center
+}
+
+.authForm__tabsLabel {
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--color-border-input);
+    color: var(--color-tabs-text);
+    cursor: pointer;
+}
+
+.authForm__tab {
+    appearance: none;
+}
+
+.authForm__tabsLabel:has(.authForm__tab:checked) {
+    color: var(--color-tabs-active);
+    border-bottom: 2px solid var(--color-tabs-active);
+}
+
+.authForm__input {
+    border: 1px solid var(--color-border-input);
+    border-radius: 5px;
+    margin-top: 15px;
+    display: flex;
+    width: 100%;
+    padding: 12px;
+}
+
+.authForm__button {
+    padding: 16px;
+    border-radius: 5px;
+    font-size: 22px;
+    color: var(--color-text-contrast);
+    background-color: var(--color-btn-primary);
+    transition: 0.25s;
+}
+
+.authForm__button:disabled {
+    opacity: 50%;
+}
+
+.authForm__button:disabled:hover {
+    scale: unset;
+    cursor: default;
+}
+
+.authForm__button:hover {
+    scale: 1.04;
+}
+
+.authForm__passwordReset {
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-btn-primary);
+    text-decoration: underline;
+    letter-spacing: 2%;
+}
+
+.authForm__loginSocials {
+    display: flex;
+    gap: 10px;
+}
+
+.authForm__social {
+    padding: 8px 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(89, 112, 255, 51%);
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 925px) {
+    .main__authForm {
+        justify-self: stretch;
+    }
+
+    .main__container {
+        grid-template-columns: 1fr;
+        /* align-items: center; */
+        justify-items: center;
+    }
+    .main__title {
+        margin-bottom: 85px;
+    }
+
+    .main__image {
+        margin-left: 0;
+    }
+
+}

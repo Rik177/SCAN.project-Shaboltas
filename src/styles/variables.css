@@ -3,7 +3,23 @@
     --color-header-bg: #7CE3E1;
     --color-usage-bg: #F4F4F4;
 
+    --color-text-primary: #000000;
     --color-text-secondary: #4D4D4D;
+    --color-text-contrast: #FFFFFF;
+    --color-text-form: #949494;
 
     --color-btn-primary: #5970FF;
+    --color-btn-secondary: #D2D2D2;
+
+    --color-btn-modal: #7CE3E1;
+
+    --color-auth-form-bg: #FFFFFF;
+
+    --color-border-input: #C7C7C7;
+
+    --color-tabs-text: #C7C7C7;
+
+    --color-tabs-active: #029491;
+
+    --color-bg-footer: #029491;
 }
