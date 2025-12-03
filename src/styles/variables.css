@@ -8,6 +8,8 @@
     --color-text-contrast: #FFFFFF;
     --color-text-form: #949494;
 
+    --color-text-info: #949494;
+
     --color-btn-primary: #5970FF;
     --color-btn-secondary: #D2D2D2;
 
@@ -22,4 +24,8 @@
     --color-tabs-active: #029491;
 
     --color-bg-footer: #029491;
+
+    --color-results-slider: #029491;
+
+    --color-error: #FF5959;
 }

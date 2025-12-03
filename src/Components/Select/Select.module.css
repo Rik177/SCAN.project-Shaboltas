@@ -13,6 +13,7 @@
     gap: 5px;
     width: 100%;
     z-index: 1;
+    cursor: pointer;
 }
 
 .customSelect__trigger::after {
@@ -28,19 +29,23 @@
 
 .customSelect__list {
     position: absolute;
-    z-index: 0;
+    z-index: 10;
     background-color: #f5f5f5;
     width: 100%;
     border-radius: 0 0 10px 10px;
     opacity: 0;
     transform: translateY(-16px);
     transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    visibility: hidden;
 }   
 
 .customSelect__list_open {
     max-height: 200px;
     opacity: 100;
     transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
 }
 
 .customSelect__option {

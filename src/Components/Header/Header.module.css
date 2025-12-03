@@ -59,10 +59,27 @@
     padding: 14px 10px;
     border-radius: 5px;
     color: #989898;
-    /* text-align: center; */
     align-items: flex-end;
+    justify-content: center;
     margin-right: 20px;
-    /* margin-left: -163px; */
+    min-height: 60px;
+    min-width: 175px;
+}
+
+.header__spinner {
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    align-self: center;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .header__userData {
@@ -111,9 +128,9 @@
     background-color: transparent;
 }
 @media (max-width: 900px) {
-    /* .header__container {
-        grid-template-columns: repeat(2, 1fr);
-    } */
+    .header__usage {
+        min-width: 120px;
+    }
 
     .header__burger {
         display: block;

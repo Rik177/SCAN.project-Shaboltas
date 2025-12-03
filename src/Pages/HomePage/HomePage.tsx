@@ -1,6 +1,9 @@
 import React from "react";
 import styles from './HomePage.module.css';
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -9,6 +12,7 @@ import Slider from "react-slick";
 import Header from '../../Components/Header/Header';
 import Footer from "../../Components/Footer/Footer";
 import { mockAuthData, mockTarifsData } from "../../mockData";
+import { isAuthenticated } from "../../api/authApi";
 
 const sliderBlocks = [
     {
@@ -34,6 +38,24 @@ const sliderBlocks = [
 ]
 
 const HomePage: React.FC = () => { 
+    const [isAuth, setIsAuth] = useState(false);
+
+    useEffect(() => {
+        const checkAuth = () => {
+            setIsAuth(isAuthenticated());
+        };
+
+        checkAuth();
+
+        window.addEventListener('storage', checkAuth);
+        
+        window.addEventListener('authStateChanged', checkAuth);
+
+        return () => {
+            window.removeEventListener('storage', checkAuth);
+            window.removeEventListener('authStateChanged', checkAuth);
+        };
+    }, []);
 
     function NextArrow(props: { className?: string; style?: React.CSSProperties; onClick?: () => void }) {
     const { style, onClick } = props;
@@ -99,8 +121,8 @@ const HomePage: React.FC = () => {
                             <p className={styles.main__heroText}>
                                 Комплексный анализ публикаций, получение данных в формате PDF на электронную почту.
                             </p>
-                            {mockAuthData.isAuth && (
-                                <button className={ styles.main__requestBtn }>Запросить данные</button>
+                            {isAuth && (
+                                <Link to='/search' className={ styles.main__requestBtn }>Запросить данные</Link>
                             )}
                         </div>
                         <img className={ styles.main__heroImage } src="/pictures/decorative/hero-image.svg" alt="" />
@@ -130,7 +152,10 @@ const HomePage: React.FC = () => {
                                         <p className={styles.tarif__description}>{tarif.description}</p>
                                         <img className={ styles.tarif__image } src={ tarif.picture } alt="" />
                                     </section>
-                                    <section className={styles.tarif__main}>
+                                        <section className={styles.tarif__main}>
+                                            {(tarif.name.toLowerCase() === mockAuthData.tarif) && isAuth ? (
+                                                <div className={ styles.tarif__bage }>Текущий тариф</div>
+                                            ): '' }
                                         <div className={ styles.tarif__payment }>
                                             <span className={styles.tarif__price}>{tarif.price}</span>
                                             {tarif.installment && (
@@ -147,7 +172,7 @@ const HomePage: React.FC = () => {
                                                 )) }
                                             </ul>
                                         </div>
-                                        {(tarif.name.toLowerCase() === mockAuthData.tarif) && mockAuthData.isAuth ? (
+                                        {(tarif.name.toLowerCase() === mockAuthData.tarif) && isAuth ? (
                                             <button className={ `${styles.tarif__button} ${styles.tarif__button_auth}` }>Перейти в личный кабинет</button>
                                         ): (
                                             <button className={ styles.tarif__button }>Подробнее</button>

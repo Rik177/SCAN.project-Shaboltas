@@ -1,14 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import s from './Select.module.css'
 
-const Select: React.FC = ({ options, placeholder }) => {
-    const [opt, setOpt] = useState(options[0]);
+interface SelectProps {
+    options: string[];
+    placeholder?: string;
+    value?: string;
+    onChange?: (value: string) => void;
+}
+
+const Select: React.FC<SelectProps> = ({ options, placeholder, value, onChange }) => {
+    const [opt, setOpt] = useState<string>(value || options[0] || '');
     const [open, setOpen] = useState(false);
 
-    const handleSelect = (option) => { 
+    useEffect(() => {
+        if (value !== undefined) {
+            setOpt(value);
+        }
+    }, [value]);
+
+    const handleSelect = (option: string) => { 
         setOpt(option);
         setOpen(false);
+        if (onChange) {
+            onChange(option);
+        }
     }
 
     return (

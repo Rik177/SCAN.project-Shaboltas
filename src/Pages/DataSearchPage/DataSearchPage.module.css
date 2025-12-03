@@ -1,8 +1,13 @@
+.main {
+    flex: 1;
+}
+
 .main__container {
     display: grid;
     grid-template-columns: 2fr 1fr;
     margin-top: 69px;
     column-gap: 12px;
+    margin-bottom: 65px;
 }
 
 .main__info {
@@ -32,7 +37,6 @@
     border-radius: 10px;
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 20%);
     padding: 22px 40px 31px 43px;
-    row-gap: 30px;
     column-gap: 141px;
 }
 
@@ -44,18 +48,17 @@
 }
 
 .form__button {
-
+    margin-bottom: 10px;
 }
 
-.form__mark {
 
-}
 
 .form__bottom  {
     grid-row: 4;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    margin-top: 36px;
 }
 
 .form__param {
@@ -74,7 +77,6 @@
     width: 20px;
     height: 20px;
     left: 0;
-    /* margin-left: -10px; */
     background-image: url(pictures/checkbox.svg);
 }
 
@@ -119,11 +121,275 @@
     padding: 13px 17px;
 }
 
+.form__control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form__inputError {
+    border-color: var(--color-error) !important;
+    color: var(--color-error);
+    box-shadow: 0 0 20px 0 rgba(255, 89, 89, 20%);
+}
+
+.form__inputError::placeholder {
+    color: var(--color-error);
+}
+
+.form__errorText {
+    font-size: 12px;
+    color: var(--color-error);
+}
+
+.form__datePickerWrapper {
+    position: relative;
+}
+
+.form__datePickerWrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 17px;
+    transform: translateY(-50%);
+    display: block;
+    background-image: url('/pictures/select-arrow.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 19px;
+    height: 13.74px;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.form__mark {
+    color: var(--color-text-form);
+}
+
 .form__datePicker {
     position: relative;
-    z-index: 10;
     border: 1px solid var(--color-border-input);
     border-radius: 5px;
     padding: 13px 17px;
+    padding-right: 45px;
     width: 176px;
+    z-index: 11;
+}
+
+.main__decorativeImages {
+    position: relative;
+}
+
+.main__decorativeImage:last-child {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+}
+
+.main__decorativeImage:nth-child(2) {
+    position: absolute;
+    left: 65%;
+}
+
+
+@media (max-width: 1024px) {
+    .main__container {
+        grid-template-columns: 1fr;
+    }
+
+    .main__decorativeImages {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .main__decorativeImage:first-child {
+        display: none;
+    }
+
+    .main__decorativeImage:nth-child(2) {
+        display: none;
+    }
+
+    .main__decorativeImage:last-child {
+        position: static;
+    }
+
+
+}
+
+@media (max-width: 925px) {
+    .main__container {
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+
+
+
+    .form {
+        column-gap: 50px;
+        padding: 18px 25px 22px 25px;
+    }
+
+    .form__dates {
+        display: flex;
+    }
+
+    .main__title {
+        font-size: 28px;
+    }
+
+    .main__description {
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 810px) {
+    .main__container {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .main__title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .main__description {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-auto-flow: row;
+        padding: 15px 20px 20px 20px;
+        column-gap: 0;
+        row-gap: 20px;
+    }
+
+    .form__parameters {
+        grid-row: auto;
+    }
+
+    .form__bottom {
+        grid-row: auto;
+        margin-top: 0;
+    }
+
+    .form__label {
+        max-width: 100%;
+    }
+
+    .form__dates {
+        display: flex;
+    }
+
+    .form__datePicker {
+        width: 100%;
+    }
+
+    .form__button {
+        padding: 14px 60px;
+        font-size: 18px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .form__mark {
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .main__container {
+        margin-top: 15px;
+        margin-bottom: 15px;
+        padding: 0;
+    }
+
+    .main__title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .main__description {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .form {
+        padding: 12px 15px 18px 15px;
+        row-gap: 15px;
+        box-shadow: 0 0 15px 0 rgba(0, 0, 0, 15%);
+    }
+
+    .form__label {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .form__input {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .form__datePicker {
+        padding: 10px 14px;
+        padding-right: 40px;
+        font-size: 14px;
+    }
+
+    .form__parameters {
+        gap: 12px;
+    }
+
+    .form__paramText {
+        font-size: 12px;
+    }
+
+    .form__button {
+        padding: 12px 40px;
+        font-size: 16px;
+    }
+
+    .form__mark {
+        font-size: 11px;
+    }
+
+
+}
+
+@media (max-width: 375px) {
+    .main__title {
+        font-size: 18px;
+    }
+
+    .main__description {
+        font-size: 11px;
+    }
+
+    .form {
+        padding: 10px 12px 15px 12px;
+    }
+
+    .form__input {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .form__datePicker {
+        padding: 8px 12px;
+        padding-right: 35px;
+        font-size: 13px;
+    }
+
+    .form__button {
+        padding: 10px 30px;
+        font-size: 14px;
+    }
 }

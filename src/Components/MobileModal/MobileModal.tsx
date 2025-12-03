@@ -1,14 +1,14 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './MobileModal.module.css';
-import { mockAuthData } from '../../mockData';
 
 interface IMobileModalProps {
     isOpen: boolean;
     onClose: () => void;
+    isAuth: boolean;
 }
 
-const MobileModal: React.FC<IMobileModalProps> = ({ isOpen, onClose }) => {
+const MobileModal: React.FC<IMobileModalProps> = ({ isOpen, onClose, isAuth }) => {
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden';
@@ -51,14 +51,14 @@ const MobileModal: React.FC<IMobileModalProps> = ({ isOpen, onClose }) => {
                 </nav>
 
                 <div className={styles.modal__footer}>
-                    {!mockAuthData.isAuth && (
+                    {!isAuth && (
                         <>
                             <Link to='#' className={styles.modal__registerLink} onClick={onClose}>
                                 Зарегистрироваться
                             </Link>
-                            <button className={styles.modal__loginBtn} onClick={onClose}>
+                            <Link to='/login' className={styles.modal__loginBtn} onClick={onClose}>
                                 Войти
-                            </button>
+                            </Link>
                         </>
                     )}
                 </div>

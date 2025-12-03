@@ -1,5 +1,5 @@
 export const mockAuthData = {
-    isAuth: true,
+    isAuth: false,
     tarif: "beginner"
 }
 

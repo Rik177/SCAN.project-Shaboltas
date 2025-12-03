@@ -12,7 +12,6 @@
 }
 
 .main__info {
-    /* position: relative; */
     
 }
 
@@ -28,7 +27,6 @@
 }
 
 .main__authForm {
-    /* max-width: 429px; */
     background-color: var(--color-auth-form-bg);
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 15%);
     border-radius: 10px;
@@ -81,6 +79,39 @@
     padding: 12px;
 }
 
+.authForm__label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.authForm__control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.authForm__inputError {
+    border-color: var(--color-error) !important;
+    color: var(--color-error);
+    box-shadow: 0 0 20px 0 rgba(255, 89, 89, 20%);
+}
+
+.authForm__inputError::placeholder {
+    color: var(--color-error);
+}
+
+.authForm__errorText {
+    font-size: 12px;
+    color: var(--color-error);
+}
+
+.authForm__serverError {
+    color: var(--color-error);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
 .authForm__button {
     padding: 16px;
     border-radius: 5px;
@@ -131,7 +162,6 @@
 
     .main__container {
         grid-template-columns: 1fr;
-        /* align-items: center; */
         justify-items: center;
     }
     .main__title {
